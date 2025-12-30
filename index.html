@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- ========== GraphViz ========== -->
+   <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+   <script type="module" src="./modules/orchestrator.js"></script>
+   <!-- ========== Maps ========== -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css" />
+   <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+   <!-- ========== Google ========== -->
+   <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+   <!-- ========== CSS ========== -->
+   <link rel="stylesheet" href="assets/css/style.css">
+   <title>SAE303 - Master Prototype</title>
+</head>
+
+<body>
+
+   <header class="header">
+      <!-- ===== Logo ===== -->
+      <h1 class="header__title">Masterz</h1>
+
+      <!-- ===== Toggle Button ===== -->
+      <button class="toggle">
+         <span class="material-symbols-outlined">
+            menu
+         </span>
+      </button>
+
+      <!-- ===== Navbar ===== -->
+      <nav class="navbar">
+         <ul class="navbar__list">
+            <li class="navbar__item">
+               <a href="#informations" class="navbar__link">Informations</a>
+            </li>
+
+            <li class="navbar__item">
+               <a href="#statistique" class="navbar__link">Statistiques</a>
+            </li>
+
+            <li class="navbar__item">
+               <a href="#contact" class="navbar__link">Contact</a>
+            </li>
+         </ul>
+      </nav>
+   </header>
+
+   <main class="main">
+      <!-- ===== Filtre Tags Mobile ===== -->
+      <nav class="filter">
+         <!-- ===== Tags ===== -->
+         <ul class="filter__list">
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Informatique</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Finance & Comptabilité</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Management</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Ressources Humaines</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Immobilier</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Art & Culture</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Communication</a>
+            </li>
+
+            <li class="filter__tag">
+               <a href="#" class="filter__tag-link">Santé</a>
+            </li>
+         </ul>
+      </nav>
+
+      <!-- ===== Filtre Tags Desktop ===== -->
+      <nav class="filter">
+         <div class="filter__div">
+            <h3 class="filter__title">choix</h3>
+            <!-- ===== Tags ===== -->
+            <ul class="filter__list">
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Informatique</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Finance & Comptabilité</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Management</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Ressources Humaines</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Immobilier</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Art & Culture</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Communication</a>
+               </li>
+
+               <li class="filter__tag">
+                  <a href="#" class="filter__tag-link">Santé</a>
+               </li>
+            </ul>
+         </div>
+      </nav>
+
+      <div class="container">
+         <!-- ===== Première section ===== -->
+         <section class="section" id="informations">
+            <div class="section__container">
+               <div class="section__left-item">
+                  <!-- ===== Partie gauche - Master ===== -->
+
+                  <img id="logoEtablissement" src="" alt="Logo de l'établissement"
+                     class="left-item__logo">
+
+                  <h2 class="left-item__title" id="nomParcours">nom parcours</h2>
+
+                  <div class="left-item__tags">
+                     <p class="left-item__tag">
+                        <span class="material-symbols-outlined symbol">
+                           work
+                        </span>
+                        <span id="alternance"></span>
+                     </p>
+
+                     <p class="left-item__tag">
+                        <span class="material-symbols-outlined symbol">
+                           timer
+                        </span>
+                        2 ans
+                     </p>
+                  </div>
+
+                  <p class="left-item__location" id="localisation"></p>
+
+                  <p class="left-item__description" id="descriptionParcours">
+                  </p>
+               </div>
+
+               <!-- ===== Partie droite - Formations similaires ===== -->
+               <div class="section__right-item">
+                  <h2 class="right-item__title">Formations similaires</h2>
+
+                  <div class="right-item__formation-container">
+                     <article class="formation">
+                        <div class="formation__informations">
+                           <h3 class="formation__title">Master 1 - ingénierie du web</h3>
+                           <p class="formation__location">Schola Nova <span>·</span> Paris</p>
+                        </div>
+
+                        <a href="#" class="formation__link">
+                           Voir la fiche
+                        </a>
+                     </article>
+
+                     <article class="formation">
+                        <div class="formation__informations">
+                           <h3 class="formation__title">Master 1 - ingénierie du web</h3>
+                           <p class="formation__location">Schola Nova <span>·</span> Paris</p>
+                        </div>
+
+                        <a href="#" class="formation__link">
+                           Voir la fiche
+                        </a>
+                     </article>
+
+                     <article class="formation">
+                        <div class="formation__informations">
+                           <h3 class="formation__title">Master 1 - ingénierie du web</h3>
+                           <p class="formation__location">Schola Nova <span>·</span> Paris</p>
+                        </div>
+
+                        <a href="#" class="formation__link">
+                           Voir la fiche
+                        </a>
+                     </article>
+                  </div>
+               </div>
+            </div>
+         </section>
+
+         <!-- ===== Deuxième section ===== -->
+         <section class="section" id="statistique">
+            <h2 class="section__title">Statistiques utiles</h2>
+
+            <div class="section__gallery">
+               <figure class="gallery active viz">
+                  <div id="tauxSelectivite" class="non-modal"></div>
+                  <div id="tauxSelectivite-modal" class="modal-viz"></div>
+               </figure>
+
+               <figure class="gallery viz">
+                  <div id="comparaisonSexe" class="non-modal"></div>
+                  <div id="comparaisonSexe-modal" class="modal-viz"></div>
+               </figure>
+
+               <figure class="gallery viz">
+                  <div id="propositionDiplomeOrigine" class="non-modal"></div>
+                  <div id="propositionDiplomeOrigine-modal" class="modal-viz"></div>
+               </figure>
+
+               <figure class="gallery viz">
+                  <div id="processusSelection" class="non-modal"></div>
+                  <div id="processusSelection-modal" class="modal-viz"></div>
+               </figure>
+
+               <figure class="gallery viz">
+                  <div id="repartitionDiplomeOrigine" class="non-modal"></div>
+                  <div id="repartitionDiplomeOrigine-modal" class="modal-viz"></div>
+               </figure>
+
+            </div>
+
+            <!-- /<div class="modal__container"> 
+               <figure class="modal viz">
+                  <button class="modal__btn">
+                     <span class="material-symbols-outlined">
+                        close
+                     </span>
+                  </button>
+                  <div id="tauxSelectivite-modal"></div>
+                  <div id="comparaisonSexe-modal"></div>
+                  <div id="tauxCadre-modal"></div>
+                  <div id="processusSelection-modal"></div>
+                  <div id="propositionDiplomeOrigine-modal"></div>
+                  <div id="repartitionDiplomeOrigine-modal"></div>
+                  <div id="salaire-modal"></div>
+               </figure>
+            </div>
+         </section>
+-->
+            <!-- ===== Troisième section ===== -->
+            <section class="section" id="contact">
+               <h2 class="section__title">Informations complémentaires</h2>
+
+               <div class="container__map">
+                  <div id="map" class="section__map"
+                     style="height: 400px; width: 100%; border-radius: 12px; overflow: hidden;"></div>
+                  <div class="section__details">
+                     <h2 class="section__title contact">Retrouvez toutes les informations utiles sur l’établissement !
+                     </h2>
+                     <p class="section__detail">
+                        <span class="material-symbols-outlined">
+                           map
+                        </span>
+                        <a id="adresseEtab"></a>
+                     </p>
+
+                     <p class="section__detail">
+                        <span class="material-symbols-outlined">
+                           alternate_email
+                        </span>
+                        <a id="mailParcours"></a>
+                     </p>
+
+                     <p class="section__detail">
+                        <span class="material-symbols-outlined">
+                           language
+                        </span>
+                        <a id="siteEtab" target="_blank" href=""></a>
+                     </p>
+                  </div>
+               </div>
+            </section>
+         </section>
+      </div>
+   </main>
+
+   <footer class="footer">
+      <p class="footer__text">&copy; 2025 Masterz Prototype. Tous droits réservés.</p>
+   </footer>
+
+   <!-- ========== JavaScript ========== -->
+   <script src="assets/js/script.js"></script>
+
+   <!-- TODO Utiliser des noms de classes plus simples et cohérents -->
+</body>
+
+</html>
